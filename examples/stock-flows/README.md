@@ -9,8 +9,6 @@ profit, **smart traders**, **whales**, **public figures**, **exchanges** and **n
 It ranks the board by what the wallets with a record are doing, and before a purchase it
 answers one question: **BUY or WAIT**.
 
-![The board: tokenized stocks ranked by what the best and smart traders did over 7 days](../../docs/screenshots/stock-flows-board.png)
-
 On 25 September 2026 the board opened with seven of the most traded tokenized stocks in
 the same shape — the best and smart traders sending tokens out while new wallets took
 them in:
@@ -157,8 +155,8 @@ One credit per stock per window, as the provider's headers report it. The defaul
 
 ## The same check inside Ryntra
 
-[Ryntra](https://ryntra.io/app) lets a person buy a tokenized stock from $1 in their own
-wallet. Its review before every signature runs this kind of check — a condition read from
+[Ryntra](https://ryntra.io) lets a person trade from their own wallet. Its review before
+every signature runs this kind of check — a condition read from
 market evidence, judged on the server, where a stale, unknown or unavailable read never
 passes ([the evidence layer](../../packages/evidence/README.md)). The product shows its
 users only the groups its [rights map](../../lib/evidence/rights.ts) allows it to

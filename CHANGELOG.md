@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.6.3] — 2026-11-23
+
+- Dependencies only: `zod` 4.6.7, the fix for GHSA-mrhx-c7xc-m3w5 (an
+  array's size bound is now checked before its elements are parsed). No
+  change to the kit's API, schemas, receipts or output.
+- zod 4.5 and later require seconds in a date-time that carries `Z` or an
+  offset. The kit's rule has always made seconds optional, so it is now
+  written once, in `lib/zod/iso-datetime.ts`, with the pattern it always had:
+  `2026-08-14T12:00Z` is accepted as before, a refused time reports the same
+  issue, and the published JSON Schemas keep their bytes.
+
+## [1.6.2] — 2026-11-21
+
+- Documentation only: the README describes the kit — what it is, what each
+  package does, how to run and verify it — and links the product at
+  [ryntra.io](https://ryntra.io). The product's build log, its product pages
+  and their screenshots leave this repository; the kit's API, schemas and
+  output are unchanged.
+
 ## [1.6.1] — 2026-11-12
 
 - Dependencies only: the MCP server and client 2.3.1 (request body limits,
@@ -18,11 +37,7 @@
   keyless first run: clone, install and read NVIDIA's xStock (NVDAx) from
   Solana mainnet through a public RPC — the mint's authorities, its eight
   Token-2022 extensions and the powers that can change a transfer — with a
-  picture of the result and the whole passport as text. The Nansen example,
-  which needs a key, moves below; the repository's description and topics
-  name tokenized stocks.
-- The product documentation describes Ryntra as it is today: an app to
-  invest in tokenized stocks from $1, in your own wallet, on Solana.
+  picture of the result. The Nansen example, which needs a key, moves below.
 
 ## [1.5.0] — 2026-09-26
 
@@ -62,9 +77,6 @@
   error or a timeout), mapper (a zero the engine could not have measured is
   an absence) and adapter (reserve → call → settle on the provider's own
   `x-webacy-cu` price). Network-free tests over a fake provider.
-- Product documentation: *Rules on how the token is built* under trading
-  plans; screenshots of the Risk & due diligence card and the recipient
-  check in Send.
 
 ## [1.3.0] — 2026-09-16
 
@@ -80,8 +92,6 @@
   map allows, every call reserved and settled on the provider's own credit
   headers). Network-free tests over a fake provider; `live-read.mjs` reads a
   real observation with your own key under a four-credit ceiling.
-- Product documentation: *Conditions on what the market did* under trading
-  plans.
 
 ## [1.2.0] — 2026-09-16
 
@@ -97,21 +107,12 @@
   assumptions the figure stands on; and a reader of decimal input that
   understands `0,5`, `1 000,50` and refuses what it cannot read without
   guessing. Pure functions, network-free tests.
-- Add `BUILDLOG.md`, the public record of what shipped in the Ryntra product
-  and when, generated from structured entries; `docs/product` with the
-  product documentation; `docs/product/status.json` with the live address,
-  the public capabilities and the latest public update; `docs/screenshots`
-  with selected screenshots of the live application.
-- README: the *Ryntra product development* section states the boundary
-  between the private production repository and this public projection.
-- `scripts/verify-boundaries.mjs` admits `BUILDLOG.md` at the top level;
-  every other new file is named by the public file list as before.
 
 ## [1.1.0] — 2026-09-14
 
 - Move the shared evidence envelope to `lib/evidence/envelope.ts`; the Solana
-  modules import the neutral implementation and no longer reach into a
-  Stellar path. Public JSON formats, hashes and API signatures are unchanged.
+  modules import the neutral implementation and no longer reach into
+  another product's path. Public JSON formats, hashes and API signatures are unchanged.
 - Harden `scripts/verify-boundaries.mjs`: sensitive filenames are refused in
   every path segment, every dependency must resolve from the public npm
   registry, and every file outside the repository template must be named by
@@ -119,7 +120,7 @@
 - Documentation: the README describes the toolkit's scope,
   quick start and boundaries; the organization profile points here.
 
-
+## [1.0.1] — 2026-09-05
 
 - Fix the CLI's JSON verification exit status: tampered or unrecognised receipts
   now exit with code 2, matching text output. Verification results are unchanged.

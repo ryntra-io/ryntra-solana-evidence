@@ -272,7 +272,7 @@ export function printGuard(stock: Stock, result: GuardResult, input: { usdAmount
     `  → ${decision} — ${result.because}`,
     c.dim(`  Rule: ${result.rule}.`),
     c.dim(`  Data: Nansen flow intelligence, asked ${input.askedAt}. Not advice. `) + c.orange("Powered by Nansen API"),
-    c.dim(`  Ryntra runs the same fail-closed check before a signature: https://ryntra.io/app`),
+    c.dim(`  Ryntra runs the same fail-closed check before a signature: https://ryntra.io`),
   ].join("\n");
 }
 

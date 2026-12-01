@@ -125,7 +125,7 @@ ${rows.map((row, index) => card(row, index + 1)).join("\n")}
 <footer>
 <p><a href="https://nansen.ai">Powered by Nansen API</a> — flow intelligence, one call per token. ${meta.calls} calls · ${meta.credits} credits${meta.remaining !== null ? ` · ${meta.remaining.toLocaleString("en-US")} left on the key` : ""}. Universe: ${escapeHtml(meta.universeSource)}.</p>
 <p>A flow is movement, not a trade: tokens that arrived in or left the group's wallets, in USD; bars share a square-root scale within each card, the figures are exact. A group is Nansen's label, not an identity. Best + smart traders = Nansen's top-PnL and smart-trader wallets together. Nothing here is advice.</p>
-<p>Made with <code>examples/stock-flows</code> in <a href="https://github.com/ryntra-io/ryntra-solana-evidence">ryntra-solana-evidence</a>. <a href="https://ryntra.io/app">Ryntra</a> runs the same fail-closed check before a signature.</p>
+<p>Made with <code>examples/stock-flows</code> in <a href="https://github.com/ryntra-io/ryntra-solana-evidence">ryntra-solana-evidence</a>. <a href="https://ryntra.io">Ryntra</a> runs the same fail-closed check before a signature.</p>
 </footer>
 </main>
 </body>
